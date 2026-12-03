@@ -270,16 +270,16 @@
          "$ref": "../1.26.40/minecraft_behavior.leap_at_target.json"
       },
       "minecraft:behavior.look_at_entity": {
-         "$ref": "../1.26.0/minecraft_behavior.look_at_entity.json"
+         "$ref": "../1.27.0/minecraft_behavior.look_at_entity.json"
       },
       "minecraft:behavior.look_at_player": {
-         "$ref": "../1.26.0/minecraft_behavior.look_at_player.json"
+         "$ref": "../1.27.0/minecraft_behavior.look_at_player.json"
       },
       "minecraft:behavior.look_at_target": {
-         "$ref": "../1.26.0/minecraft_behavior.look_at_target.json"
+         "$ref": "../1.27.0/minecraft_behavior.look_at_target.json"
       },
       "minecraft:behavior.look_at_trading_player": {
-         "$ref": "../1.26.0/minecraft_behavior.look_at_trading_player.json"
+         "$ref": "../1.27.0/minecraft_behavior.look_at_trading_player.json"
       },
       "minecraft:behavior.make_love": {
          "$ref": "../1.26.30/minecraft_behavior.make_love.json"
@@ -525,7 +525,8 @@
          "$ref": "../1.26.20/minecraft_behavior.stroll_towards_village.json"
       },
       "minecraft:behavior.summon_entity": {
-         "$ref": "../1.26.40/minecraft_behavior.summon_entity.json"
+         "$ref": "../1.27.0/minecraft_behavior.summon_entity.json",
+         "x-runtime-constraint-description": "`toward_target` and `away_from_target` facings require `require_target_to_start` and `require_target_to_continue` to be `true`. The `weight` values of all summon choices must add up to at most 2147483647. `snap_to_ground_reach` is required when a summon step uses `shape_y_offset` or the `sphere` shape."
       },
       "minecraft:behavior.swell": {
          "$ref": "../1.26.30/minecraft_behavior.swell.json"
@@ -695,6 +696,9 @@
       "minecraft:dash_action": {
          "$ref": "../1.26.60/minecraft_dash_action.json"
       },
+      "minecraft:deals_no_collision_damage": {
+         "$ref": "./DealsNoCollisionDamageDefinition.json"
+      },
       "minecraft:default_look_angle": {
          "description": "Dynamic value"
       },
@@ -812,6 +816,9 @@
       "minecraft:ignore_cannot_be_attacked": {
          "$ref": "../1.26.40/minecraft_ignore_cannot_be_attacked.json"
       },
+      "minecraft:immovable": {
+         "$ref": "../1.27.0/minecraft_immovable.json"
+      },
       "minecraft:input_ground_controlled": {
          "$ref": "../1.21.120/WASDControlledDefinition.json"
       },
@@ -914,18 +921,6 @@
       "minecraft:mark_variant": {
          "description": "Dynamic value"
       },
-      "minecraft:memory_behavior.flee_threat": {
-         "description": "Dynamic value"
-      },
-      "minecraft:memory_behavior.follow_target": {
-         "description": "Dynamic value"
-      },
-      "minecraft:memory_sensor.game_event": {
-         "$ref": "../1.26.20/Game%20Event%20Sensor%20Component%20Definition.json"
-      },
-      "minecraft:memory_sensor.in_range_of_entity": {
-         "description": "Dynamic value"
-      },
       "minecraft:mob_effect": {
          "description": "Dynamic value"
       },
@@ -1001,6 +996,9 @@
       "minecraft:offspring": {
          "description": "Dynamic value"
       },
+      "minecraft:on_collision": {
+         "$ref": "./OnCollisionDefinition.json"
+      },
       "minecraft:on_death": {
          "$ref": "../1.26.40/minecraft_on_death.json"
       },
@@ -1065,7 +1063,8 @@
          "$ref": "../1.26.50/minecraft_preferred_path.json"
       },
       "minecraft:projectile": {
-         "$ref": "../1.26.70/minecraft_projectile.json"
+         "$ref": "../1.26.70/minecraft_projectile.json",
+         "x-runtime-constraint-description": "`on_expire` requires `lifetime`."
       },
       "minecraft:push_through": {
          "description": "Dynamic value"
@@ -1235,14 +1234,6 @@
       },
       "minecraft:wither_target_highest_damage": {
          "$ref": "../1.26.30/minecraft_wither_target_highest_damage.json"
-      }
-   },
-   "patternProperties": {
-      "^minecraft:memory_behavior.melee_attack\\.[A-Za-z0-9_]{1,32}$": {
-         "$ref": "../1.26.30/minecraft_memory_behavior.melee_attack.json"
-      },
-      "^minecraft:memory_behavior.move_to_position\\.[A-Za-z0-9_]{1,32}$": {
-         "$ref": "../1.26.20/minecraft_memory_behavior.move_to_position.json"
       }
    }
 }

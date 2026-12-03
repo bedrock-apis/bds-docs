@@ -15,6 +15,11 @@ export enum DiagnosticsTableDisplayType {
    MultiColumnTable = 1,
    Table = 0,
 }
+export enum ProfilerErrorReason {
+   CaptureSaveFailed = "CaptureSaveFailed",
+   DebuggerUnavailable = "DebuggerUnavailable",
+   LabelFailed = "LabelFailed",
+}
 
 export interface DiagnosticsChartViewOptions {
    chartType: DiagnosticsChartDisplayType;
@@ -28,6 +33,7 @@ export interface DiagnosticsStat {
 }
 export interface DiagnosticsTableViewOptions {
    keyLabel?: string;
+   showSearchBox?: boolean;
    tableType: DiagnosticsTableDisplayType;
    valueLabels?: Array<string>;
 }
@@ -173,10 +179,19 @@ export class DiagnosticsView {
    public pushStats(stats: Array<DiagnosticsStat>): void;
    private constructor();
 }
+export class ProfilerManager {
+   public readonly isProfilingActive: boolean;
+   public profileMessage(message: string): void;
+   public profileScope(label: string, callback: ()=>void): void;
+   public startProfiler(): void;
+   public stopProfiler(): void;
+   private constructor();
+}
 
 
 export const debugDrawer: DebugDrawer;
 export const diagnosticsManager: DiagnosticsManager;
+export const profilerManager: ProfilerManager;
 
 export function collectPluginStats(): PluginStats;
 export function collectRuntimeStats(): RuntimeStats;
@@ -185,5 +200,10 @@ export function disableWatchdogTimingWarnings(disable: boolean): void;
 //@ts-ignore
 export class DiagnosticsError extends Error {
    public readonly reason: DiagnosticsErrorReason;
+   private constructor();
+}
+//@ts-ignore
+export class ProfilerError extends Error {
+   public readonly reason: ProfilerErrorReason;
    private constructor();
 }

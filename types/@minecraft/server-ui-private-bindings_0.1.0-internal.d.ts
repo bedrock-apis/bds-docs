@@ -1,4 +1,4 @@
-import * as server_ui from "@minecraft/server-ui-bindings";
+import * as server_ui from "@minecraft/server-ui";
 import * as common from "@minecraft/common";
 import * as server from "@minecraft/server";
 

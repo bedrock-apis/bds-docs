@@ -962,6 +962,7 @@ export class GraphicsSettings {
 export class GuidePlaneManager {
    public allPlanesVisible: boolean;
    public addPlane(origin: server.Vector3, normal: server.Vector3, visible: boolean, outlineColor: server.RGBA, fillColor: server.RGBA): string;
+   public addTransientPlane(origin: server.Vector3, normal: server.Vector3): string;
    public getPlane(planeId: string): (GuidePlane | undefined);
    public getPlanes(): Array<GuidePlane>;
    public removePlane(planeId: string): void;

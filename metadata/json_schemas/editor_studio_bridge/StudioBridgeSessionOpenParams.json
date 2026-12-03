@@ -1,0 +1,34 @@
+{
+   "title": "StudioBridgeSessionOpenParams",
+   "$schema": "http://json-schema.org/draft-07/schema#",
+   "$id": "/StudioBridgeSessionOpenParams.json",
+   "x-format-version": "MISSING VERSION",
+   "type": "object",
+   "properties": {
+      "contentType": {
+         "$ref": "./StudioBridgeContentTypes.json"
+      },
+      "contentVersion": {
+         "$ref": "./SemVersion.json"
+      },
+      "editSessionId": {
+         "type": "string",
+         "default": ""
+      },
+      "requestedLeaseSeconds": {
+         "type": "integer"
+      },
+      "snapshot": {
+         "$ref": "./StudioBridgeSnapshot.json"
+      }
+   },
+   "required": [
+      "contentType",
+      "contentVersion",
+      "requestedLeaseSeconds",
+      "snapshot"
+   ],
+   "$metaProperties": {
+      "[studio_bridge:request_params]": "editor-bridge.session.open"
+   }
+}

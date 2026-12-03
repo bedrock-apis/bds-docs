@@ -4,7 +4,7 @@ import * as mojang_minecraft from "mojang-minecraft";
 
 
 //@ts-ignore
-export class SimulatedPlayer extends server.Player {
+export class SimulatedPlayer extends mojang_minecraft.Player {
    private constructor();
 }
 

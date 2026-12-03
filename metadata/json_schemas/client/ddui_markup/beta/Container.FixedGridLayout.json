@@ -1,0 +1,38 @@
+{
+   "title": "Container.FixedGridLayout",
+   "$schema": "http://json-schema.org/draft-07/schema#",
+   "$id": "/client/ddui_markup/beta/Container.FixedGridLayout.json",
+   "x-format-version": "beta",
+   "type": "object",
+   "properties": {
+      "attribs": {
+         "description": "Dynamic value",
+         "x-ordinal-index": 1
+      },
+      "children": {
+         "type": "array",
+         "items": {
+            "oneOf": [
+               {
+                  "$ref": "./Container.Slot.json"
+               },
+               {
+                  "$ref": "./minecraft_context_list.json"
+               }
+            ],
+            "x-control-value-type": "uint32"
+         },
+         "x-ordinal-index": 2
+      },
+      "component": {
+         "const": "container.fixedgridlayout",
+         "$ref": "./ComponentType.json",
+         "x-underlying-type": "uint8",
+         "x-ordinal-index": 0
+      }
+   },
+   "required": [
+      "children",
+      "component"
+   ]
+}

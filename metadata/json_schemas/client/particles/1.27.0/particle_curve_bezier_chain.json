@@ -1,0 +1,31 @@
+{
+   "title": "particle_curve_bezier_chain",
+   "$schema": "http://json-schema.org/draft-07/schema#",
+   "$id": "/client/particles/1.27.0/particle_curve_bezier_chain.json",
+   "x-format-version": "1.27.0",
+   "type": "object",
+   "properties": {
+      "input": {
+         "$ref": "../../../client_server/common/legacy/Expression%20Node.json",
+         "x-ordinal-index": 2
+      },
+      "nodes": {
+         "type": "array",
+         "items": {
+            "$ref": "./particle_curve_chain_entry.json"
+         },
+         "x-ordinal-index": 1,
+         "x-runtime-constraint-description": "Finite nondecreasing node times; equal times retain their explicit order."
+      },
+      "type": {
+         "$ref": "./particle_curve_bezier_chain_type.json",
+         "x-underlying-type": "int32",
+         "x-ordinal-index": 0
+      }
+   },
+   "required": [
+      "input",
+      "nodes",
+      "type"
+   ]
+}

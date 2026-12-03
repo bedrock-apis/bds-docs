@@ -1,0 +1,21 @@
+{
+   "title": "minecraft:on_collision",
+   "$schema": "http://json-schema.org/draft-07/schema#",
+   "$id": "/server/entity/beta/OnCollisionDefinition.json",
+   "x-format-version": "beta",
+   "type": "object",
+   "properties": {
+      "triggers": {
+         "type": "array",
+         "items": {
+            "$ref": "./CollisionTrigger.json"
+         },
+         "x-ordinal-index": 0,
+         "minItems": 1,
+         "x-runtime-constraint-description": "Each trigger's `target` must be `self` (this entity) or `other` (the colliding entity)."
+      }
+   },
+   "required": [
+      "triggers"
+   ]
+}

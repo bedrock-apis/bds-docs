@@ -46,8 +46,17 @@ export enum EditorRealmsServiceAvailability {
    Success = 4,
    Unknown = 5,
 }
+export enum ExportProgressStep {
+   BakingLayouts = 2,
+   ExportingWorld = 3,
+   Finishing = 5,
+   RemovingBakedLayouts = 4,
+   RemovingLeftoverLayouts = 1,
+   Starting = 0,
+}
 export enum ExportResult {
    EditorSystemFailure = 7,
+   ExportCancelled = 8,
    FileArchiverFetchFailed = 2,
    LevelFetchFailed = 1,
    PlayerNotFound = 4,
@@ -136,6 +145,7 @@ export enum PersistenceScope {
    ServerProject = 2,
 }
 export enum PlaytestSessionResult {
+   Cancelled = 12,
    EditorSystemFailure = 7,
    InvalidLevelId = 8,
    InvalidSessionHandle = 1,
@@ -148,6 +158,10 @@ export enum PlaytestSessionResult {
    UnsupportedScenario = 6,
    WorldExportBusy = 5,
    WorldExportFailed = 4,
+}
+export enum PrefabBakeActivity {
+   Baking = 0,
+   Restoring = 1,
 }
 export enum PrefabInstanceInteractionEventType {
    Clicked = "Clicked",
@@ -170,6 +184,7 @@ export enum RealmsServiceStatus {
    Uploading = 3,
 }
 export enum RealmsWorldUploadResult {
+   Cancelled = 7,
    EditorSystemFailure = 4,
    ExportWorldFailure = 2,
    Success = 1,
@@ -275,6 +290,13 @@ export interface EditorRegistryFile {
    fileJson: string;
    fileName: string;
 }
+export interface ExportProgress {
+   completed: number;
+   progress: number;
+   secondsRemaining?: number;
+   step: ExportProgressStep;
+   total: number;
+}
 export interface ExtrudeInteractiveToolOptions {
    criteria: server_editor.BlockUtilityFloodMatchCriteria;
    customBlockList: Array<string>;
@@ -367,6 +389,13 @@ export interface PersistenceQueryGroupOptions {
    namespacedName?: string;
    scope?: PersistenceScope;
    version?: number;
+}
+export interface PrefabBakeProgress {
+   activity: PrefabBakeActivity;
+   completed: number;
+   progress: number;
+   secondsRemaining?: number;
+   total: number;
 }
 export interface PrefabBakeResult {
    baked: number;
@@ -626,6 +655,7 @@ export class DataStore {
    public readonly menuContainer: DataStoreMenuContainer;
    public readonly modalToolContainer: DataStoreModalToolContainer;
    public readonly paneContainer: DataStorePaneContainer;
+   public readonly statusBarContainer: DataStoreStatusBarContainer;
    public sendNetworkEvent(dataTag: string, payload: string): void;
    public sendNotificationEvent(dataTag: string, payload: string): void;
    private constructor();
@@ -718,6 +748,17 @@ export class DataStorePayloadAfterEventSignal {
    public unsubscribe(callback: (arg0: DataStorePayloadAfterEvent)=>void): void;
    private constructor();
 }
+export class DataStoreStatusBarContainer {
+   public getItemPayload(id: string): string;
+   public getItemProperty(id: string, property: string): (boolean | number | string | undefined);
+   public hasItemPayload(id: string): boolean;
+   public hasItemProperty(id: string, property: string): boolean;
+   public registerItem(id: string, payload: string): void;
+   public unregisterItem(id: string): void;
+   public updateRegisteredItem(id: string, payload: string): void;
+   public updateRegisteredItemProperty(id: string, payload: string, property: string): void;
+   private constructor();
+}
 export class DataTransferBiomeConfigData {
    public readonly atmospheric: string;
    public readonly colorGrading: string;
@@ -776,8 +817,10 @@ export class DrawingAnnotationInstance extends AnnotationInstance {
    private constructor();
 }
 export class ExportManager {
-   public beginExportProject(options: server_editor.GameOptions): Promise<ExportResult>;
+   public beginExportProject(options: server_editor.GameOptions, bakeLayouts?: boolean): Promise<ExportResult>;
+   public cancelExportProject(): boolean;
    public canExportProject(): boolean;
+   public getExportProgress(): (ExportProgress | undefined);
    public getGameOptions(useDefault?: boolean): server_editor.GameOptions;
    public getGameVersion(): string;
    private constructor();
@@ -940,7 +983,9 @@ export class PlayerProjectRegionManager {
    private constructor();
 }
 export class PlaytestManager {
-   public beginPlaytest(options: server_editor.GameOptions): Promise<PlaytestSessionResult>;
+   public beginPlaytest(options: server_editor.GameOptions, bakeLayouts?: boolean): Promise<PlaytestSessionResult>;
+   public cancelPlaytest(): boolean;
+   public getPlaytestProgress(): (ExportProgress | undefined);
    public getPlaytestSessionAvailability(): PlaytestSessionResult;
    private constructor();
 }
@@ -979,6 +1024,8 @@ export class PrefabManager {
    public deleteTemplate(templateOrMetadata: PrefabTemplate | PrefabTemplateMetadata): void;
    public deselectInstance(instance: PrefabTemplateInstance): void;
    public endCapturingMouseClicks(): void;
+   public getBakeProgress(): (PrefabBakeProgress | undefined);
+   public getBakeRecoveryProgress(): (PrefabBakeProgress | undefined);
    public getChangeRevision(): number;
    public getInstanceById(instanceId: string): (PrefabTemplateInstance | undefined);
    public getTemplate(searchMetadata_or_fullyQualifiedName: PrefabTemplateMetadata | string): PrefabTemplate;
@@ -1080,8 +1127,9 @@ export class ProjectRegionManager {
    private constructor();
 }
 export class RealmsService {
-   public beginDownloadFromRealms(realmsWorldId: string, slotId: number): Promise<string>;
-   public beginUploadToRealms(realmsWorldId: string, slotId: number, gameOptions: server_editor.GameOptions): Promise<RealmsWorldUploadResult>;
+   public beginDownloadFromRealms(realmsWorldId: string, slotId: number, downloadAsProject: boolean): Promise<string>;
+   public beginUploadToRealms(realmsWorldId: string, slotId: number, gameOptions: server_editor.GameOptions, bakeLayouts?: boolean): Promise<RealmsWorldUploadResult>;
+   public cancelUploadToRealms(): boolean;
    public canUploadWorld(): boolean;
    public getRealmWorldlist(): Promise<Array<EditorRealmsWorld>>;
    public getServiceStatus(): RealmsServiceStatus;

@@ -1,0 +1,31 @@
+{
+   "title": "minecraft:form.text",
+   "$schema": "http://json-schema.org/draft-07/schema#",
+   "$id": "/client/ddui_markup/beta/minecraft_form.text.json",
+   "x-format-version": "beta",
+   "type": "object",
+   "properties": {
+      "component": {
+         "const": "minecraft:form.text",
+         "$ref": "./ComponentType.json",
+         "x-underlying-type": "uint8",
+         "x-ordinal-index": 0
+      },
+      "text": {
+         "oneOf": [
+            {
+               "type": "string",
+               "x-ordinal-index": 0
+            },
+            {
+               "$ref": "./BindExpression.json"
+            }
+         ],
+         "x-control-value-type": "uint32",
+         "x-ordinal-index": 1
+      }
+   },
+   "required": [
+      "component"
+   ]
+}

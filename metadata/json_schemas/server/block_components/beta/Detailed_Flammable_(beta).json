@@ -1,0 +1,36 @@
+{
+   "title": "Detailed Flammable (beta)",
+   "$schema": "http://json-schema.org/draft-07/schema#",
+   "$id": "/server/block_components/beta/Detailed%20Flammable%20(beta).json",
+   "x-format-version": "beta",
+   "type": "object",
+   "properties": {
+      "catch_chance_modifier": {
+         "type": "integer",
+         "default": 5,
+         "x-underlying-type": "uint16",
+         "x-ordinal-index": 0,
+         "minimum": 0
+      },
+      "destroy_chance_modifier": {
+         "type": "integer",
+         "default": 20,
+         "x-underlying-type": "uint16",
+         "x-ordinal-index": 1,
+         "minimum": 0
+      },
+      "infinite_burning": {
+         "type": "boolean",
+         "default": false,
+         "x-underlying-type": "boolean",
+         "x-ordinal-index": 3,
+         "x-runtime-constraint-description": "This field requires the 'upcoming_creator_features' experimental toggle to be active."
+      },
+      "lava_flammable": {
+         "default": "never",
+         "$ref": "../../common/1.26.20/Lava%20Flammable.json",
+         "x-underlying-type": "boolean",
+         "x-ordinal-index": 2
+      }
+   }
+}

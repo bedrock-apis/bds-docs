@@ -1,0 +1,34 @@
+{
+   "title": "StudioBridgeSessionOpenResult",
+   "$schema": "http://json-schema.org/draft-07/schema#",
+   "$id": "/StudioBridgeSessionOpenResult.json",
+   "x-format-version": "MISSING VERSION",
+   "type": "object",
+   "properties": {
+      "contentType": {
+         "$ref": "./StudioBridgeContentTypes.json"
+      },
+      "contentVersion": {
+         "$ref": "./SemVersion.json"
+      },
+      "editSessionId": {
+         "type": "string",
+         "default": ""
+      },
+      "expiresAt": {
+         "type": "string"
+      },
+      "state": {
+         "$ref": "./StudioBridgeSessionState.json"
+      }
+   },
+   "required": [
+      "contentType",
+      "contentVersion",
+      "expiresAt",
+      "state"
+   ],
+   "$metaProperties": {
+      "[studio_bridge:request_result]": "editor-bridge.session.open"
+   }
+}
