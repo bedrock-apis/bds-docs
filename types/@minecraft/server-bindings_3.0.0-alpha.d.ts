@@ -5,11 +5,13 @@ export enum AimAssistTargetMode {
    Distance = "Distance",
 }
 export enum BlockComponentTypes {
+   ClimbableProperties = "minecraft:climbable",
    DynamicProperties = "minecraft:dynamic_properties",
    EntityStorage = "minecraft:entity_storage",
    FluidContainer = "minecraft:fluid_container",
    Instrument = "minecraft:instrument_sound",
    Inventory = "minecraft:inventory",
+   ItemFrame = "minecraft:item_frame",
    MapColor = "minecraft:map_color",
    Movable = "minecraft:movable",
    Piston = "minecraft:piston",
@@ -440,6 +442,7 @@ export enum InputButton {
 }
 export enum InputMode {
    Gamepad = "Gamepad",
+   GamepadAndMouse = "GamepadAndMouse",
    KeyboardAndMouse = "KeyboardAndMouse",
    Touch = "Touch",
 }
@@ -457,7 +460,8 @@ export enum InputPermissionCategory {
    Sneak = 5,
 }
 export enum ItemComponentTypes {
-   BlockDynamicProperties = "minecraft:block_actor_dynamic_properties",
+   BlockDynamicProperties = "minecraft:block_dynamic_properties",
+   BlockEntityStorage = "minecraft:block_entity_storage",
    Book = "minecraft:book",
    Compostable = "minecraft:compostable",
    Cooldown = "minecraft:cooldown",
@@ -467,6 +471,16 @@ export enum ItemComponentTypes {
    Food = "minecraft:food",
    Inventory = "minecraft:inventory",
    Potion = "minecraft:potion",
+}
+export enum ItemFrameRotation {
+   Clockwise135 = "Clockwise135",
+   Clockwise180 = "Clockwise180",
+   Clockwise225 = "Clockwise225",
+   Clockwise270 = "Clockwise270",
+   Clockwise315 = "Clockwise315",
+   Clockwise45 = "Clockwise45",
+   Clockwise90 = "Clockwise90",
+   None = "None",
 }
 export enum ItemLockMode {
    inventory = "inventory",
@@ -534,10 +548,21 @@ export enum PaletteColor {
    White = 0,
    Yellow = 4,
 }
+export enum PassengerOfBlockEmoteType {
+   Laying = "Laying",
+   Riding = "Riding",
+   Standing = "Standing",
+}
 export enum PlatformType {
    Console = "Console",
    Desktop = "Desktop",
    Mobile = "Mobile",
+}
+export enum PlayerDimensionChangeSource {
+   PlayerRespawn = "PlayerRespawn",
+   Portal = "Portal",
+   TeleportCommand = "TeleportCommand",
+   Unknown = "Unknown",
 }
 export enum PlayerInventoryType {
    Hotbar = "Hotbar",
@@ -627,6 +652,22 @@ export enum TintMethod {
    None = "None",
    Water = "Water",
 }
+export enum VirtualContainerCloseReason {
+   PlayerClosed = "PlayerClosed",
+   PlayerDied = "PlayerDied",
+   PlayerLeft = "PlayerLeft",
+   PlayerSpectating = "PlayerSpectating",
+   ServerClosed = "ServerClosed",
+   UserBusy = "UserBusy",
+}
+export enum VirtualContainerOpenErrorReason {
+   ContainerScreenOpen = "ContainerScreenOpen",
+   PlayerDead = "PlayerDead",
+   PlayerNotReady = "PlayerNotReady",
+   PlayerSleeping = "PlayerSleeping",
+   PlayerSpectating = "PlayerSpectating",
+   PreviousScreenClosing = "PreviousScreenClosing",
+}
 export enum WatchdogTerminateReason {
    Hang = "Hang",
    StackOverflow = "StackOverflow",
@@ -653,8 +694,10 @@ export interface AnimationOptions {
 }
 export interface BiomeFilter {
    excludeBiomes?: Array<string>;
+   excludeNamespaces?: Array<string>;
    excludeTags?: Array<string>;
    includeBiomes?: Array<string>;
+   includeNamespaces?: Array<string>;
    includeTags?: Array<string>;
 }
 export interface BiomeSearchOptions {
@@ -693,9 +736,11 @@ export interface BlockFillOptions {
    ignoreChunkBoundErrors?: boolean;
 }
 export interface BlockFilter {
+   excludeNamespaces?: Array<string>;
    excludePermutations?: Array<BlockPermutation>;
    excludeTags?: Array<string>;
    excludeTypes?: Array<string>;
+   includeNamespaces?: Array<string>;
    includePermutations?: Array<BlockPermutation>;
    includeTags?: Array<string>;
    includeTypes?: Array<string>;
@@ -718,6 +763,13 @@ export interface BlockRaycastHit {
 }
 //@ts-ignore
 export interface BlockRaycastOptions extends BlockFilter {
+   includeLiquidBlocks?: boolean;
+   includePassableBlocks?: boolean;
+   maxDistance?: number;
+   usePreciseRaycast?: boolean;
+}
+//@ts-ignore
+export interface BlockSearchOptions extends BlockFilter {
    includeLiquidBlocks?: boolean;
    includePassableBlocks?: boolean;
    maxDistance?: number;
@@ -797,7 +849,7 @@ export interface CustomCommandParameter {
    type: CustomCommandParamType;
 }
 export interface CustomCommandResult {
-   message?: string;
+   message?: RawMessage | string;
    status: CustomCommandStatus;
 }
 export interface CustomTexture {
@@ -858,6 +910,7 @@ export interface EntityFilter {
    excludeFamilies?: Array<string>;
    excludeGameModes?: Array<GameMode>;
    excludeNames?: Array<string>;
+   excludeNamespaces?: Array<string>;
    excludeTags?: Array<string>;
    excludeTypes?: Array<string>;
    families?: Array<string>;
@@ -869,6 +922,7 @@ export interface EntityFilter {
    minLevel?: number;
    minVerticalRotation?: number;
    name?: string;
+   namespaces?: Array<string>;
    propertyOptions?: Array<EntityQueryPropertyOptions>;
    scoreOptions?: Array<EntityQueryScoreOptions>;
    tags?: Array<string>;
@@ -929,6 +983,7 @@ export interface EntityRaycastOptions extends EntityFilter {
    includeLiquidBlocks?: boolean;
    includePassableBlocks?: boolean;
    maxDistance?: number;
+   usePreciseRaycast?: boolean;
 }
 export interface EntitySneakingChangedEventOptions {
    entityFilter?: EntityFilter;
@@ -983,6 +1038,7 @@ export interface ItemCustomComponent {
    onConsume?: (arg0: ItemComponentConsumeEvent, arg1: CustomComponentParameters)=>void;
    onHitEntity?: (arg0: ItemComponentHitEntityEvent, arg1: CustomComponentParameters)=>void;
    onMineBlock?: (arg0: ItemComponentMineBlockEvent, arg1: CustomComponentParameters)=>void;
+   onReleaseUse?: (arg0: ItemComponentReleaseUseEvent, arg1: CustomComponentParameters)=>void;
    onUse?: (arg0: ItemComponentUseEvent, arg1: CustomComponentParameters)=>void;
    onUseOn?: (arg0: ItemComponentUseOnEvent, arg1: CustomComponentParameters)=>void;
 }
@@ -1113,6 +1169,10 @@ export interface RotationKeyFrame {
    rotation: Vector3;
    timeSeconds: number;
 }
+export interface ScheduledNamedTick {
+   eventName: string;
+   tickDelay: number;
+}
 export interface ScoreboardObjectiveDisplayOptions {
    objective: ScoreboardObjective;
    sortOrder?: ObjectiveSortOrder;
@@ -1206,6 +1266,13 @@ export interface Vector3 {
 export interface VectorXZ {
    x: number;
    z: number;
+}
+export interface VirtualContainerEventOptions {
+   containers?: Array<VirtualContainer>;
+}
+export interface VirtualContainerOptions {
+   size: number;
+   title?: string;
 }
 export interface WaypointTextureBounds {
    lowerBound: number;
@@ -1336,6 +1403,7 @@ export class Block {
    public canPlace(blockToPlace: BlockPermutation | BlockType | string, faceToPlaceOn?: Direction): boolean;
    public center(): Vector3;
    public east(steps?: number): (Block | undefined);
+   public getAllScheduledNamedTicks(): Array<ScheduledNamedTick>;
    public getComponent(componentId: string): (BlockComponent | undefined);
    public getComponents(): Array<BlockComponent>;
    public getItemStack(amount?: number, withData?: boolean): (ItemStack | undefined);
@@ -1343,6 +1411,7 @@ export class Block {
    public getMapColor(): RGBA;
    public getParts(): (Array<Block> | undefined);
    public getRedstonePower(): (number | undefined);
+   public getScheduledNamedTickCount(): number;
    public getSkyLightLevel(): number;
    public getTags(): Array<string>;
    public hasComponent(componentId: string): boolean;
@@ -1354,7 +1423,7 @@ export class Block {
    public matches(blockName: string, states?: Record<string,boolean | number | string>): boolean;
    public north(steps?: number): (Block | undefined);
    public offset(offset: Vector3): (Block | undefined);
-   public removeScheduledNamedTick(eventName: string): void;
+   public removeScheduledNamedTicks(eventName: string): void;
    public scheduleNamedTick(eventName: string, tickDelay: number): void;
    public setPermutation(permutation: BlockPermutation): void;
    public setType(blockType: BlockType | string): void;
@@ -1376,6 +1445,13 @@ export class BlockBoundingBoxUtils {
    public static isInside(box: BlockBoundingBox, pos: Vector3): boolean;
    public static isValid(box: BlockBoundingBox): boolean;
    public static translate(box: BlockBoundingBox, delta: Vector3): BlockBoundingBox;
+   private constructor();
+}
+//@ts-ignore
+export class BlockClimbablePropertiesComponent extends BlockComponent {
+   public static readonly componentId = "minecraft:climbable";
+   public readonly canClimb: boolean;
+   public readonly canHoldPositionWhileSneaking: boolean;
    private constructor();
 }
 //@ts-ignore
@@ -1410,7 +1486,8 @@ export class BlockComponentEntityFallOnEvent extends BlockEvent {
 }
 //@ts-ignore
 export class BlockComponentNamedTickEvent extends BlockEvent {
-   public isName(eventName: string): boolean;
+   public readonly name: string;
+   public isMine(): boolean;
    private constructor();
 }
 //@ts-ignore
@@ -1505,8 +1582,10 @@ export class BlockEntityStorageComponent extends BlockComponent {
    public static readonly componentId = "minecraft:entity_storage";
    public getEntities(): Array<BlockEntityStorageInfo>;
    public release(entityId: string): Entity;
+   public remove(entityId: string): void;
    public size(): number;
    public store(entity: Entity): string;
+   public totalSize(): number;
    public transfer(entityId: string, targetBlock: Block): void;
    private constructor();
 }
@@ -1553,6 +1632,16 @@ export class BlockInstrumentComponent extends BlockComponent {
 export class BlockInventoryComponent extends BlockComponent {
    public static readonly componentId = "minecraft:inventory";
    public readonly container?: Container;
+   private constructor();
+}
+//@ts-ignore
+export class BlockItemFrameComponent extends BlockComponent {
+   public static readonly componentId = "minecraft:item_frame";
+   public dropFramedItem(): void;
+   public getFramedItem(): (ItemStack | undefined);
+   public getRotation(): ItemFrameRotation;
+   public setFramedItem(itemStack?: ItemStack): void;
+   public setRotation(rotation: ItemFrameRotation): void;
    private constructor();
 }
 export class BlockLocationIterator {
@@ -1734,6 +1823,7 @@ export class Camera {
 //@ts-ignore
 export class CarryOverBlockEntityDataFunction extends LootItemFunction {
    public readonly dynamicProperties: boolean;
+   public readonly entityStorage: boolean;
    private constructor();
 }
 export class CatmullRomSpline {
@@ -1876,8 +1966,8 @@ export class Dimension {
    public fillBlocks(volume: BlockVolumeBase, block: BlockPermutation | BlockType | string, options?: BlockFillOptions): ListBlockVolume;
    public getBiome(location: Vector3): BiomeType;
    public getBlock(location: Vector3): (Block | undefined);
-   public getBlockAbove(location: Vector3, options?: BlockRaycastOptions): (Block | undefined);
-   public getBlockBelow(location: Vector3, options?: BlockRaycastOptions): (Block | undefined);
+   public getBlockAbove(location: Vector3, options?: BlockSearchOptions): (Block | undefined);
+   public getBlockBelow(location: Vector3, options?: BlockSearchOptions): (Block | undefined);
    public getBlockFromRay(location: Vector3, direction: Vector3, options?: BlockRaycastOptions): (BlockRaycastHit | undefined);
    public getBlocks(volume: BlockVolumeBase, options: BlockQueryOptions, allowUnloadedChunks?: boolean): ListBlockVolume;
    public getEntities(options?: EntityQueryOptions): Array<Entity>;
@@ -1892,7 +1982,7 @@ export class Dimension {
    public isChunkLoaded(location: Vector3): boolean;
    public placeFeature(featureName: string, location: Vector3, shouldThrow?: boolean): boolean;
    public placeFeatureRule(featureRuleName: string, location: Vector3): boolean;
-   public playSound(soundId: string, location: Vector3, soundOptions?: WorldSoundOptions): SoundInstance;
+   public playSound(soundId: string, location: Entity | Vector3, soundOptions?: WorldSoundOptions): SoundInstance;
    public runCommand(commandString: string): CommandResult;
    public setBlockPermutation(location: Vector3, permutation: BlockPermutation): void;
    public setBlockType(location: Vector3, blockType: BlockType | string): void;
@@ -2004,6 +2094,7 @@ export class Entity {
    public readonly isFalling: boolean;
    public readonly isInWater: boolean;
    public readonly isOnGround: boolean;
+   public readonly isPassengerOfBlock: boolean;
    public readonly isSleeping: boolean;
    public isSneaking: boolean;
    public readonly isSprinting: boolean;
@@ -2060,6 +2151,8 @@ export class Entity {
    public setOnFire(seconds: number, useEffects?: boolean): boolean;
    public setProperty(identifier: string, value: boolean | number | string): void;
    public setRotation(rotation: Vector2): void;
+   public startPassengerOfBlock(blockPosition: Vector3, offset: Vector3, rotation: number, rotationLimit: number, emote: PassengerOfBlockEmoteType): void;
+   public stopPassengerOfBlock(): void;
    public teleport(location: Vector3, teleportOptions?: TeleportOptions): void;
    public triggerEvent(eventName: string): void;
    public tryTeleport(location: Vector3, teleportOptions?: TeleportOptions): boolean;
@@ -2958,10 +3051,22 @@ export class ISerializable {
 }
 //@ts-ignore
 export class ItemBlockDynamicPropertiesComponent extends ItemComponent {
-   public static readonly componentId = "minecraft:block_actor_dynamic_properties";
+   public static readonly componentId = "minecraft:block_dynamic_properties";
    public get(key: string): (boolean | number | number | string | Vector3 | undefined);
    public set(key: string, value?: boolean | number | number | string | Vector3): void;
    public totalByteCount(): number;
+   private constructor();
+}
+//@ts-ignore
+export class ItemBlockEntityStorageComponent extends ItemComponent {
+   public static readonly componentId = "minecraft:block_entity_storage";
+   public getEntities(): Array<BlockEntityStorageInfo>;
+   public release(entityId: string, location: DimensionLocation): Entity;
+   public remove(entityId: string): void;
+   public size(): number;
+   public store(entity: Entity): string;
+   public totalSize(): number;
+   public transfer(entityId: string, targetBlock: Block): void;
    private constructor();
 }
 //@ts-ignore
@@ -3034,6 +3139,12 @@ export class ItemComponentMineBlockEvent {
 }
 export class ItemComponentRegistry {
    public registerCustomComponent(name: string, itemCustomComponent: ItemCustomComponent): void;
+   private constructor();
+}
+export class ItemComponentReleaseUseEvent {
+   public readonly itemStack: ItemStack;
+   public readonly remainingUseDuration: number;
+   public readonly source: Player;
    private constructor();
 }
 export class ItemComponentUseEvent {
@@ -3450,7 +3561,7 @@ export class Player extends Entity {
    public getSpawnPoint(): (DimensionLocation | undefined);
    public getSplitScreenSlot(): (PlayerSplitScreenSlot | undefined);
    public getTotalXp(): number;
-   public playMusic(trackId: string, musicOptions?: MusicOptions): void;
+   public playMusic(trackId: SoundDefinition | string, musicOptions?: MusicOptions): (SoundInstance | undefined);
    public playSound(soundId: SoundDefinition | string, soundOptions?: PlayerSoundOptions): SoundInstance;
    public postClientMessage(id: string, value: string): void;
    public queueMusic(trackId: string, musicOptions?: MusicOptions): void;
@@ -3565,6 +3676,7 @@ export class PlayerDimensionChangeAfterEvent {
    public readonly fromDimension: Dimension;
    public readonly fromLocation: Vector3;
    public readonly player: Player;
+   public readonly source: PlayerDimensionChangeSource;
    public readonly toDimension: Dimension;
    public readonly toLocation: Vector3;
    private constructor();
@@ -3713,19 +3825,6 @@ export class PlayerInventoryItemChangeAfterEventSignal {
    public unsubscribe(callback: (arg0: PlayerInventoryItemChangeAfterEvent)=>void): void;
    private constructor();
 }
-export class PlayerItemAttackEntityBeforeEvent {
-   public readonly aimDirection?: Vector3;
-   public cancel: boolean;
-   public readonly itemStack?: ItemStack;
-   public readonly player: Player;
-   public readonly target: Entity;
-   private constructor();
-}
-export class PlayerItemAttackEntityBeforeEventSignal {
-   public subscribe(callback: (arg0: PlayerItemAttackEntityBeforeEvent)=>void): (arg0: PlayerItemAttackEntityBeforeEvent)=>void;
-   public unsubscribe(callback: (arg0: PlayerItemAttackEntityBeforeEvent)=>void): void;
-   private constructor();
-}
 export class PlayerJoinAfterEvent {
    public readonly playerId: string;
    public readonly playerName: string;
@@ -3858,6 +3957,17 @@ export class PoiBlockType {
 }
 export class PoiManager {
    public readonly blocks: PoiBlockManager;
+   private constructor();
+}
+export class PortalActivateAfterEvent {
+   public readonly dimension: Dimension;
+   public readonly location: Vector3;
+   public readonly player?: Player;
+   private constructor();
+}
+export class PortalActivateAfterEventSignal {
+   public subscribe(callback: (arg0: PortalActivateAfterEvent)=>void): (arg0: PortalActivateAfterEvent)=>void;
+   public unsubscribe(callback: (arg0: PortalActivateAfterEvent)=>void): void;
    private constructor();
 }
 export class PotionDeliveryType {
@@ -4184,6 +4294,7 @@ export class SoundDurationInfo {
    private constructor();
 }
 export class SoundInstance {
+   public readonly attachedEntity?: Entity;
    public readonly durationInfo?: SoundDurationInfo;
    public readonly id: string;
    public readonly recipient?: Player;
@@ -4327,6 +4438,43 @@ export class TripWireTripAfterEventSignal {
    public unsubscribe(callback: (arg0: TripWireTripAfterEvent)=>void): void;
    private constructor();
 }
+//@ts-ignore
+export class VirtualContainer extends Container {
+   public readonly title: string;
+   public close(player?: Player): number;
+   public getViewers(): Array<Player>;
+   public open(player: Player): void;
+   private constructor();
+}
+export class VirtualContainerCloseAfterEvent {
+   public readonly container: VirtualContainer;
+   public readonly items: Array<ItemStack | undefined>;
+   public readonly player: Player;
+   public readonly reason: VirtualContainerCloseReason;
+   private constructor();
+}
+export class VirtualContainerCloseAfterEventSignal {
+   public subscribe(callback: (arg0: VirtualContainerCloseAfterEvent)=>void, options?: VirtualContainerEventOptions): (arg0: VirtualContainerCloseAfterEvent)=>void;
+   public unsubscribe(callback: (arg0: VirtualContainerCloseAfterEvent)=>void): void;
+   private constructor();
+}
+export class VirtualContainerItemChangeAfterEvent {
+   public readonly beforeItemStack?: ItemStack;
+   public readonly container: VirtualContainer;
+   public readonly itemStack?: ItemStack;
+   public readonly player: Player;
+   public readonly slot: number;
+   private constructor();
+}
+export class VirtualContainerItemChangeAfterEventSignal {
+   public subscribe(callback: (arg0: VirtualContainerItemChangeAfterEvent)=>void, options?: VirtualContainerEventOptions): (arg0: VirtualContainerItemChangeAfterEvent)=>void;
+   public unsubscribe(callback: (arg0: VirtualContainerItemChangeAfterEvent)=>void): void;
+   private constructor();
+}
+export class VirtualContainerManager {
+   public create(options: VirtualContainerOptions): VirtualContainer;
+   private constructor();
+}
 export class WatchdogTerminateBeforeEvent {
    public cancel: boolean;
    public readonly terminateReason: WatchdogTerminateReason;
@@ -4381,6 +4529,7 @@ export class World {
    public readonly soundDefinitionRegistry: SoundDefinitionRegistry;
    public readonly structureManager: StructureManager;
    public readonly tickingAreaManager: TickingAreaManager;
+   public readonly virtualContainerManager: VirtualContainerManager;
    public broadcastClientMessage(id: string, value: string): void;
    public clearDynamicProperties(): void;
    public getAbsoluteTime(): number;
@@ -4400,7 +4549,7 @@ export class World {
    public getPackSettings(): Record<string,Array<string> | boolean | number | string>;
    public getPlayers(options?: EntityQueryOptions): Array<Player>;
    public getTimeOfDay(): number;
-   public playMusic(trackId: string, musicOptions?: MusicOptions): void;
+   public playMusic(trackId: SoundDefinition | string, musicOptions?: MusicOptions): (SoundInstance | undefined);
    public queueMusic(trackId: string, musicOptions?: MusicOptions): void;
    public sendMessage(message: Array<RawMessage | string> | RawMessage | string): void;
    public setAbsoluteTime(absoluteTime: number): void;
@@ -4472,6 +4621,7 @@ export class WorldAfterEvents {
    public readonly playerStartBreakingBlock: PlayerStartBreakingBlockAfterEventSignal;
    public readonly playerSwingStart: PlayerSwingStartAfterEventSignal;
    public readonly playerUseNameTag: PlayerUseNameTagAfterEventSignal;
+   public readonly portalActivate: PortalActivateAfterEventSignal;
    public readonly pressurePlatePop: PressurePlatePopAfterEventSignal;
    public readonly pressurePlatePush: PressurePlatePushAfterEventSignal;
    public readonly projectileHitBlock: ProjectileHitBlockAfterEventSignal;
@@ -4479,6 +4629,8 @@ export class WorldAfterEvents {
    public readonly soundCompleted: SoundCompletedAfterEventSignal;
    public readonly targetBlockHit: TargetBlockHitAfterEventSignal;
    public readonly tripWireTrip: TripWireTripAfterEventSignal;
+   public readonly virtualContainerClose: VirtualContainerCloseAfterEventSignal;
+   public readonly virtualContainerItemChange: VirtualContainerItemChangeAfterEventSignal;
    public readonly weatherChange: WeatherChangeAfterEventSignal;
    public readonly worldClockOnPaused: WorldClockOnPausedAfterEventSignal;
    public readonly worldClockOnResumed: WorldClockOnResumedAfterEventSignal;
@@ -4501,7 +4653,6 @@ export class WorldBeforeEvents {
    public readonly playerGameModeChange: PlayerGameModeChangeBeforeEventSignal;
    public readonly playerInteractWithBlock: PlayerInteractWithBlockBeforeEventSignal;
    public readonly playerInteractWithEntity: PlayerInteractWithEntityBeforeEventSignal;
-   public readonly playerItemAttackEntity: PlayerItemAttackEntityBeforeEventSignal;
    public readonly playerLeave: PlayerLeaveBeforeEventSignal;
    public readonly playerPlaceBlock: PlayerPlaceBlockBeforeEventSignal;
    public readonly weatherChange: WeatherChangeBeforeEventSignal;
@@ -4788,6 +4939,11 @@ export class TickingAreaError extends Error {
 }
 //@ts-ignore
 export class UnloadedChunksError extends Error {
+   private constructor();
+}
+//@ts-ignore
+export class VirtualContainerOpenError extends Error {
+   public readonly reason: VirtualContainerOpenErrorReason;
    private constructor();
 }
 //@ts-ignore

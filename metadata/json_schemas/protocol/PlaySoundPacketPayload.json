@@ -3,9 +3,13 @@
    "$schema": "http://json-schema.org/draft-07/schema#",
    "$id": "/PlaySoundPacketPayload.json",
    "x-format-version": "MISSING VERSION",
-   "x-protocol-version": 2225,
+   "x-protocol-version": 2259,
    "type": "object",
    "properties": {
+      "Attach Options": {
+         "$ref": "./SoundAttachOptions.json",
+         "x-ordinal-index": 9
+      },
       "Bypass Listener Range Check": {
          "type": "boolean",
          "x-underlying-type": "boolean",
@@ -40,6 +44,11 @@
       "Server Sound Handle": {
          "$ref": "./ServerSoundHandle.json",
          "x-ordinal-index": 6
+      },
+      "Start Delay Seconds": {
+         "type": "number",
+         "x-underlying-type": "float",
+         "x-ordinal-index": 8
       },
       "Volume": {
          "type": "number",
