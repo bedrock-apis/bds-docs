@@ -22,8 +22,16 @@
       },
       "projection": {
          "default": "rigid",
-         "$ref": "./Projection.json",
-         "x-underlying-type": "uint8",
+         "oneOf": [
+            {
+               "$ref": "./Projection.json",
+               "x-underlying-type": "uint8"
+            },
+            {
+               "$ref": "./TerrainMatchingProjection.json"
+            }
+         ],
+         "x-control-value-type": "uint32",
          "x-ordinal-index": 3
       }
    },

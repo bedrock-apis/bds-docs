@@ -387,12 +387,21 @@ export interface BlockUtilityManifestEntry {
    blockIdentifier: string;
    count: number;
 }
+export interface ClipboardReadOptions {
+   includeBlocks?: boolean;
+   includeEntities?: boolean;
+}
 export interface ClipboardWriteOptions {
    excludeAirBlocks?: boolean;
+   includeBlocks?: boolean;
+   includeEntities?: boolean;
+   integrity?: number;
+   integritySeed?: string;
    mirror?: server.StructureMirrorAxis;
    normalizedOrigin?: server.Vector3;
    offset?: server.Vector3;
    rotation?: server.StructureRotation;
+   waterlogged?: boolean;
 }
 export interface ContiguousSelectionProperties {
    checkForAdjacentFace?: boolean;
@@ -424,6 +433,11 @@ export interface CursorRay {
    end: server.Vector3;
    hit: boolean;
    start: server.Vector3;
+}
+export interface EditorStructureCreateOptions {
+   dimension?: server.Dimension;
+   includeBlocks?: boolean;
+   includeEntities?: boolean;
 }
 export interface EditorStructureSearchOptions {
    displayName?: string;
@@ -821,7 +835,7 @@ export class ClipboardItem {
    public clear(): void;
    public getPredictedWriteVolume(location: server.Vector3, options?: ClipboardWriteOptions): RelativeVolumeListBlockVolume;
    public readFromStructure(structure: EditorStructure): void;
-   public readFromWorld(source: server.BlockVolumeBase | RelativeVolumeListBlockVolume): void;
+   public readFromWorld(source: server.BlockVolumeBase | RelativeVolumeListBlockVolume, options?: ClipboardReadOptions): void;
    public writeToWorld(location: server.Vector3, options?: ClipboardWriteOptions, transaction?: PendingTransaction): boolean;
    private constructor();
 }
@@ -910,6 +924,7 @@ export class EditorStructure {
 export class EditorStructureManager {
    public createEmpty(fullName: string, size: server.Vector3): EditorStructure;
    public createFromClipboardItem(item: ClipboardItem, fullName: string): EditorStructure;
+   public createFromWorld(fullName: string, source: server.BlockVolumeBase | RelativeVolumeListBlockVolume, options?: EditorStructureCreateOptions): EditorStructure;
    public deleteStructure(id: string): void;
    public getExistingTags(): Array<string>;
    public getStructure(id: string): EditorStructure;

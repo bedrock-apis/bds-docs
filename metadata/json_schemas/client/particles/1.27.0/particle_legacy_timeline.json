@@ -1,0 +1,33 @@
+{
+   "title": "particle_legacy_timeline",
+   "$schema": "http://json-schema.org/draft-07/schema#",
+   "$id": "/client/particles/1.27.0/particle_legacy_timeline.json",
+   "x-format-version": "1.27.0",
+   "type": "object",
+   "properties": {
+      "entries": {
+         "type": "array",
+         "items": {
+            "$ref": "./particle_legacy_timeline_entry.json"
+         },
+         "x-ordinal-index": 1,
+         "minItems": 1,
+         "x-runtime-constraint-description": "Finite, distinct particle event times retained in stored order; runtime fires chronologically."
+      },
+      "type": {
+         "type": "string",
+         "enum": [
+            "ordered"
+         ],
+         "x-underlying-type": "int32",
+         "x-ordinal-index": 0,
+         "x-enum-binary-value": [
+            1
+         ]
+      }
+   },
+   "required": [
+      "entries",
+      "type"
+   ]
+}

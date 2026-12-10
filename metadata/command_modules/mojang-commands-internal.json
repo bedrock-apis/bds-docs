@@ -21520,6 +21520,14 @@
          ]
       },
       {
+         "name": "GameTestModeCreateSet",
+         "values": [
+            {
+               "value": "createset"
+            }
+         ]
+      },
+      {
          "name": "GameTestRunNearbyTests",
          "values": [
             {
@@ -49629,6 +49637,13 @@
                      "type": {
                         "name": "GAMETESTMODERUNTHIS"
                      }
+                  },
+                  {
+                     "is_optional": true,
+                     "name": "StructureSearchRadius",
+                     "type": {
+                        "name": "INT"
+                     }
                   }
                ]
             },
@@ -49752,6 +49767,13 @@
                      "type": {
                         "name": "GAMETESTMODECLEARALL"
                      }
+                  },
+                  {
+                     "is_optional": false,
+                     "name": "tag list (optional flags 'withoutTags')",
+                     "type": {
+                        "name": "MESSAGE_ROOT"
+                     }
                   }
                ]
             },
@@ -49814,13 +49836,39 @@
                      "is_optional": false,
                      "name": "mode",
                      "type": {
-                        "name": "GAMETESTRUNNEARBYTESTS"
+                        "name": "GAMETESTMODECREATESET"
+                     }
+                  },
+                  {
+                     "is_optional": false,
+                     "name": "tag list (optional flags 'withoutTags')",
+                     "type": {
+                        "name": "MESSAGE_ROOT"
                      }
                   }
                ]
             },
             {
                "name": "11",
+               "params": [
+                  {
+                     "is_optional": false,
+                     "name": "mode",
+                     "type": {
+                        "name": "GAMETESTRUNNEARBYTESTS"
+                     }
+                  },
+                  {
+                     "is_optional": true,
+                     "name": "StructureSearchRadius",
+                     "type": {
+                        "name": "INT"
+                     }
+                  }
+               ]
+            },
+            {
+               "name": "12",
                "params": [
                   {
                      "is_optional": false,

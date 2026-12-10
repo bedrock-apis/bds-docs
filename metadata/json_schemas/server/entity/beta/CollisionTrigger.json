@@ -10,11 +10,6 @@
          "x-underlying-type": "uint8",
          "x-ordinal-index": 0
       },
-      "event": {
-         "type": "string",
-         "default": "",
-         "x-ordinal-index": 2
-      },
       "filters": {
          "default": {
             "all_of": null,
@@ -27,19 +22,23 @@
             "NOT": null
          },
          "$ref": "../../../client_server/common/1.21.20/Filter%20Group.json",
-         "x-ordinal-index": 4
+         "x-ordinal-index": 2
       },
-      "target": {
-         "default": "self",
-         "$ref": "../1.21.120/FilterSubject.json",
-         "x-underlying-type": "int16",
-         "x-ordinal-index": 3
-      },
-      "trigger_mode": {
-         "default": "once_per_contact",
+      "mode": {
+         "default": "each_contact",
          "$ref": "./CollisionTriggerMode.json",
          "x-underlying-type": "uint8",
          "x-ordinal-index": 1
+      },
+      "on_collision_start": {
+         "type": "string",
+         "default": "",
+         "x-ordinal-index": 3
+      },
+      "on_collision_stop": {
+         "type": "string",
+         "default": "",
+         "x-ordinal-index": 4
       }
    },
    "required": [

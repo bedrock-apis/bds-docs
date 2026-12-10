@@ -3,7 +3,7 @@
    "$schema": "http://json-schema.org/draft-07/schema#",
    "$id": "/PassengerOfBlockArguments.json",
    "x-format-version": "MISSING VERSION",
-   "x-protocol-version": 2269,
+   "x-protocol-version": 2272,
    "type": "object",
    "properties": {
       "BlockPos": {
@@ -20,15 +20,14 @@
          "$ref": "./PassengerOfBlockArguments__EmoteType.json",
          "x-underlying-type": "uint8",
          "x-serialization-options": [
-            "Enum-as-Value"
+            "Enum-as-Value",
+            "Allow unknown enum values"
          ],
          "x-ordinal-index": 4
       },
       "Offset": {
          "$ref": "./Vec3.json",
-         "x-ordinal-index": 1,
-         "minimum": -5,
-         "maximum": 5
+         "x-ordinal-index": 1
       },
       "PackUUID": {
          "$ref": "./mce__UUID.json",
@@ -37,16 +36,12 @@
       "Rotation": {
          "type": "number",
          "x-underlying-type": "float",
-         "x-ordinal-index": 2,
-         "minimum": 0,
-         "maximum": 360
+         "x-ordinal-index": 2
       },
       "RotationLimit": {
          "type": "number",
          "x-underlying-type": "float",
-         "x-ordinal-index": 3,
-         "minimum": 0,
-         "maximum": 360
+         "x-ordinal-index": 3
       }
    },
    "required": [

@@ -1,0 +1,82 @@
+{
+   "title": "minecraft:for",
+   "$schema": "http://json-schema.org/draft-07/schema#",
+   "$id": "/client/ddui_markup/beta/minecraft_for.json",
+   "x-format-version": "beta",
+   "type": "object",
+   "properties": {
+      "component": {
+         "const": "minecraft:for",
+         "$ref": "./ComponentType.json",
+         "x-underlying-type": "uint8",
+         "x-ordinal-index": 0
+      },
+      "end": {
+         "oneOf": [
+            {
+               "type": "integer",
+               "x-underlying-type": "int32",
+               "x-ordinal-index": 0
+            },
+            {
+               "$ref": "./BindExpression.json"
+            }
+         ],
+         "x-control-value-type": "uint32",
+         "x-ordinal-index": 2
+      },
+      "start": {
+         "oneOf": [
+            {
+               "type": "integer",
+               "x-underlying-type": "int32",
+               "x-ordinal-index": 0
+            },
+            {
+               "$ref": "./BindExpression.json"
+            }
+         ],
+         "x-control-value-type": "uint32",
+         "x-ordinal-index": 1
+      },
+      "template": {
+         "type": "array",
+         "items": {
+            "oneOf": [
+               {
+                  "$ref": "./minecraft_primitive_checkbox.json"
+               },
+               {
+                  "$ref": "./minecraft_form.text.json"
+               },
+               {
+                  "$ref": "./minecraft_form.spacing.json"
+               },
+               {
+                  "$ref": "./minecraft_form.close_button.json"
+               },
+               {
+                  "$ref": "./minecraft_form.textfield.json"
+               },
+               {
+                  "$ref": "./minecraft_form.slider.json"
+               },
+               {
+                  "$ref": "./minecraft_form.switch.json"
+               },
+               {
+                  "$ref": "./minecraft_for.json"
+               }
+            ],
+            "x-control-value-type": "uint32"
+         },
+         "x-ordinal-index": 3
+      }
+   },
+   "required": [
+      "component",
+      "end",
+      "start",
+      "template"
+   ]
+}

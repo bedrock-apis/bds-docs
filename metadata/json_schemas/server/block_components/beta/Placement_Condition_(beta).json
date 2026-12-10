@@ -1,0 +1,35 @@
+{
+   "title": "Placement Condition (beta)",
+   "$schema": "http://json-schema.org/draft-07/schema#",
+   "$id": "/server/block_components/beta/Placement%20Condition%20(beta).json",
+   "x-format-version": "beta",
+   "type": "object",
+   "properties": {
+      "allowed_faces": {
+         "default": [
+            "down",
+            "up",
+            "north",
+            "south",
+            "west",
+            "east"
+         ],
+         "$ref": "../../common/1.26.20/Blocked%20Directions.json",
+         "x-ordinal-index": 0
+      },
+      "block_filter": {
+         "type": "array",
+         "default": [],
+         "items": {
+            "$ref": "../../common/1.20.50/Block%20Descriptor.json"
+         },
+         "x-ordinal-index": 1,
+         "maxItems": 64
+      },
+      "support_type": {
+         "$ref": "./Support%20Types.json",
+         "x-ordinal-index": 2,
+         "x-runtime-constraint-description": "This field requires the 'voxel_shapes' experimental toggle to be active."
+      }
+   }
+}
